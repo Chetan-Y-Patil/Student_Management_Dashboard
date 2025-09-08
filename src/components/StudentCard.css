@@ -1,0 +1,198 @@
+/* StudentCard Styles - Demonstrates Card Design and Interactive Elements */
+
+.student-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.student-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: #667eea;
+}
+
+.student-card.active {
+  border-color: #667eea;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+}
+
+/* Student Image */
+.student-image {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.student-image img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #f0f0f0;
+  transition: border-color 0.3s ease;
+}
+
+.student-card:hover .student-image img {
+  border-color: #667eea;
+}
+
+/* Student Info */
+.student-info {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.student-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.student-email {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  word-break: break-word;
+}
+
+.student-course {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.course-label {
+  font-size: 0.8rem;
+  color: #888;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.course-name {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Student Actions */
+.student-actions {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s ease;
+}
+
+.student-actions.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.btn-edit,
+.btn-delete {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-edit {
+  background: #28a745;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #218838;
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c82333;
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .student-card {
+    padding: 1.25rem;
+  }
+  
+  .student-image img {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .student-name {
+    font-size: 1.1rem;
+  }
+  
+  .student-email {
+    font-size: 0.85rem;
+  }
+  
+  .student-actions {
+    position: static;
+    opacity: 1;
+    transform: none;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  
+  .btn-edit,
+  .btn-delete {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-card {
+    padding: 1rem;
+  }
+  
+  .student-image img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .student-name {
+    font-size: 1rem;
+  }
+  
+  .course-name {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+  }
+}
